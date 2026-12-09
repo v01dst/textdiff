@@ -45,6 +45,14 @@ class TestTextdiff(unittest.TestCase):
         self.assertIn("new line", out)
         self.assertIn("|", out)
 
+    def test_ignore_blank_lines(self):
+        old = "a\n\nb\n"
+        new = "a\nb\n"
+        self.assertNotEqual(textdiff.unified_diff(old, new), "")
+        self.assertEqual(textdiff.unified_diff(old, new, ignore_blank=True), "")
+        stats = textdiff.diff_stats(old, new, ignore_blank=True)
+        self.assertEqual(stats, {"added": 0, "removed": 0, "unchanged": 2})
+
     def test_empty_inputs(self):
         self.assertEqual(textdiff.unified_diff("", ""), "")
         self.assertIn("+new", textdiff.unified_diff("", "new\n"))
