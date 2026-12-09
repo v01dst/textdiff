@@ -22,7 +22,7 @@ def _lines(text):
 def unified_diff(old, new, fromfile="old", tofile="new", context=3):
     """Unified diff string (empty when the texts are identical)."""
     diff = difflib.unified_diff(
-        [_l + "\n" for l in _lines(old)], [_l + "\n" for l in _lines(new)],
+        [line + "\n" for line in _lines(old)], [line + "\n" for line in _lines(new)],
         fromfile=fromfile, tofile=tofile, n=context)
     return "".join(diff)
 
